@@ -1,69 +1,71 @@
-/* GALORENT form adapter. Provider neutral and inactive by default.
-   A form sends nothing until its data-endpoint attribute is set at founder approved activation
-   (docs/website-revision/FORMS_ACTIVATION.md). Provider: Web3Forms. While inactive the submit button is disabled and no
-   value is read, stored or transmitted. On localhost only, ?preview=active simulates a successful
-   submission so the flow can be reviewed without any network request. */
+/* GALORENT forms. No outside form service (founder decision 2026-12-09).
+   Each form prepares an email in the visitor's own email app, addressed to the GALORENT mailbox in data-to.
+   The website itself sends and stores nothing: the message leaves only when the visitor presses send.
+   A copy box is shown as a fallback for visitors without an email app. */
 (() => {
   const params = new URLSearchParams(location.search);
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  const preview = local && params.get("preview") === "active";
   const editionKeys = { service: "SPD Service", free: "SPD Free", pro: "SPD Pro", corporate: "SPD Corporate", laboratory: "SPD Laboratory / Engineering" };
   const preset = editionKeys[params.get("edition")];
+  document.querySelectorAll("[data-edition-select]").forEach((select) => { if (preset) select.value = preset; });
 
-  document.querySelectorAll("[data-edition-select]").forEach((select) => {
-    if (preset) select.value = preset;
-  });
-
-  document.querySelectorAll("form[data-form]").forEach((form) => {
-    const endpoint = (form.getAttribute("data-endpoint") || "").trim();
-    const button = form.querySelector('button[type="submit"]');
-    const state = form.querySelector("[data-form-state]");
-    const note = form.querySelector("[data-form-inactive]");
-    const active = /^https:\/\//.test(endpoint);
-
-    if (!active && !preview) {
-      if (button) { button.disabled = true; button.setAttribute("aria-disabled", "true"); }
-      form.addEventListener("submit", (event) => event.preventDefault());
-      return;
+  const labelFor = (form, el) => {
+    if (el.type === "radio" || el.type === "checkbox") {
+      const legend = el.closest("fieldset")?.querySelector("legend");
+      if (legend) return legend.textContent.trim();
     }
+    const label = form.querySelector(`label[for="${el.id}"]`);
+    return (label ? label.childNodes[0].textContent : el.name).trim();
+  };
 
-    if (note) note.hidden = true;
-    if (active) { form.action = endpoint; form.method = "post"; }
+  const pair = (label, value) => `${label}${/[?:]$/.test(label) ? "" : ":"} ${value}`;
+  const compose = (form) => {
+    const lines = [];
+    const groups = new Map();
+    form.querySelectorAll("input,select,textarea").forEach((el) => {
+      if (el.hasAttribute("data-form-copy") || !el.name) return;
+      if (el.closest(".consent")) { lines.push(`${el.closest(".consent").textContent.trim()} ${el.checked ? "Yes" : "No"}`); return; }
+      if ((el.type === "radio" || el.type === "checkbox")) {
+        if (!el.checked) return;
+        const key = labelFor(form, el);
+        groups.set(key, [...(groups.get(key) || []), el.value]);
+        return;
+      }
+      const value = el.value.trim();
+      if (value) lines.push(pair(labelFor(form, el), value));
+    });
+    for (const [key, values] of groups) lines.push(pair(key, values.join(", ")));
+    return lines.join("\n");
+  };
+
+  document.querySelectorAll("form[data-deliver=email]").forEach((form) => {
+    const to = form.dataset.to;
+    const subject = form.dataset.subject;
+    const state = form.querySelector("[data-form-state]");
+    const fallback = form.querySelector("[data-form-fallback]");
+    const copy = form.querySelector("[data-form-copy]");
+    const copyButton = form.querySelector("[data-form-copy-button]");
+
+    if (copyButton) copyButton.addEventListener("click", () => {
+      copy.select();
+      const done = () => { copyButton.textContent = "Copied"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(copy.value).then(done, () => document.execCommand("copy") && done());
+      else if (document.execCommand("copy")) done();
+    });
 
     form.addEventListener("submit", (event) => {
+      event.preventDefault();
       const invalid = [...form.querySelectorAll("input,select,textarea")].find((el) => !el.checkValidity());
       if (invalid) {
-        event.preventDefault();
         invalid.focus();
         if (state) state.textContent = invalid.type === "checkbox" ? "Please tick the consent box to continue." : "Please check the highlighted field.";
         return;
       }
-      if (preview && !active) {
-        event.preventDefault();
-        form.querySelectorAll("input,select,textarea,button").forEach((el) => { el.disabled = true; });
-        if (state) state.textContent = form.dataset.form === "launch-list"
-          ? "Preview only: you are on the Launch List. We will email you when SPD is ready."
-          : "Preview only: thank you. Your answers would now be with the GALORENT team.";
-        if (window.GalorentMeasurement && form.dataset.form === "first-50") window.GalorentMeasurement.record("tester_enrollment_start");
-        return;
-      }
-      // Active: send with fetch so the visitor stays on galorent.com, and confirm only on the provider's success reply.
-      event.preventDefault();
-      if (button) button.disabled = true;
-      if (state) state.textContent = "Sending…";
-      fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-        .then((response) => response.json().catch(() => ({})).then((body) => ({ ok: response.ok && body.success !== false })))
-        .then(({ ok }) => {
-          if (!ok) throw new Error("rejected");
-          form.querySelectorAll("input,select,textarea,button").forEach((el) => { el.disabled = true; });
-          if (state) state.textContent = form.dataset.form === "launch-list"
-            ? "You are on the Launch List. We will email you when SPD is ready."
-            : form.dataset.form === "first-50" ? "Application received. Thank you. We will be in touch by email." : "Thank you. Your answers are with the GALORENT team.";
-        })
-        .catch(() => {
-          if (button) button.disabled = false;
-          if (state) state.textContent = "That did not send. Please try again, or email admin@galorent.com.";
-        });
+      const body = `${compose(form)}\n\nSent from galorent.com`;
+      if (copy) copy.value = `To: ${to}\nSubject: ${subject}\n\n${body}`;
+      if (fallback) fallback.hidden = false;
+      if (state) state.textContent = "Your email app should now be open with the message ready. Press send there to finish.";
+      if (window.GalorentMeasurement && form.dataset.form === "first-50") window.GalorentMeasurement.record("tester_enrollment_start");
+      window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   });
 })();
