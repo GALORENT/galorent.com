@@ -47,3 +47,24 @@ footer{border-top:1px solid var(--line);background:#040506}.foot{width:min(calc(
 @media(max-width:1050px){.founder-inner,.form-layout{grid-template-columns:1fr;gap:2.5rem}.founder-id{position:static}.edition-family{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.download-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.contact-cards,.ecosystem,.choices{grid-template-columns:1fr}.gl-form{padding:1.3rem}.steps{grid-template-columns:1fr}.nav-cta{margin:.4rem 0 0;text-align:center}.company-hero img.company-lockup{max-height:none}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* 2026-12-09 Scene showcase: panoramic Scenes shown whole at their natural shape, staggered, never letterboxed or covered. */
+.scene-triptych{display:flex;flex-direction:column;gap:0;align-items:stretch;grid-template-columns:none;padding:1rem 0}
+.scene-triptych img,.scene-triptych img:nth-child(2){width:84%;height:auto;aspect-ratio:auto;object-fit:contain;transform:none;border:1px solid #3a4652;border-radius:.6rem;background:#030506;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+.scene-triptych img+img{margin-top:.9rem}
+.scene-triptych img:nth-child(1){align-self:flex-start;position:relative;z-index:1}
+.scene-triptych img:nth-child(2){align-self:flex-end;position:relative;z-index:2}
+.scene-triptych img:nth-child(3){align-self:center;position:relative;z-index:3}
+@media(max-width:760px){.scene-triptych img,.scene-triptych img:nth-child(2){width:92%}.scene-triptych img+img{margin-top:.7rem}}
+@media(max-width:430px){.scene-triptych img,.scene-triptych img:nth-child(2){width:100%;aspect-ratio:auto}.scene-triptych img+img{margin-top:.6rem}}
+/* 2026-12-09 Scene grid: justified rows. Each card's flex grow equals its Scene's aspect ratio, so every image in a row
+   shares one height and is shown whole. Single column on phones. */
+.scene-grid{display:flex;flex-direction:column;gap:1rem;grid-template-columns:none}
+.scene-row{display:flex;gap:1rem;align-items:stretch}
+.scene-row .scene-card{min-width:0}
+.scene-card figure,.scene-card figure img{aspect-ratio:auto}
+.scene-card figure{overflow:hidden;background:#030506}
+.scene-card img{width:100%;height:auto;object-fit:contain}
+.s-galorent-minimal{flex:1.6893 1 0}.s-phosphor-performance{flex:1.6986 1 0}.s-reactor{flex:1.3342 1 0}.s-apex{flex:1.1794 1 0}.s-mainframe{flex:1.1253 1 0}.s-foundry{flex:2.2951 1 0}.s-datastream{flex:2.3026 1 0}.s-orbital{flex:2.6217 1 0}.s-lab-instrument{flex:2.6217 1 0}.s-command{flex:2.4561 1 0}.s-neural{flex:2.4561 1 0}
+@media(max-width:760px){.scene-row{flex-direction:column}.scene-row .scene-card{flex:none}}
+.store-mosaic{align-items:start}.store-mosaic img{height:auto;aspect-ratio:auto;object-fit:contain}
+.store-mosaic{grid-template-columns:repeat(2,1fr)}@media(max-width:760px){.store-mosaic{grid-template-columns:1fr}}
