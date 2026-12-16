@@ -79,3 +79,4 @@ footer{border-top:1px solid var(--line);background:#040506}.foot{width:min(calc(
 @media(max-width:1050px){.edition-moments{grid-template-columns:1fr}.edition-moments article{min-height:auto}.edition-moments h2{margin-top:2.5rem}.edition-questions-inner{grid-template-columns:1fr;gap:2rem}.edition-path{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:760px){.edition-who-inner{grid-template-columns:1fr;gap:.8rem}.edition-path{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:1050px){.footlinks{gap:0 1.2rem}.footlinks a{display:inline-flex;align-items:center;min-height:44px}}
+.founder-story .founder-bio{color:var(--text);font-size:1.18rem;line-height:1.55}
