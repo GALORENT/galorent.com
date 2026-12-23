@@ -34,8 +34,7 @@
 <section class="plain-section"><div class="wrap"><div class="section-intro"><span class="kicker">WHY JOIN</span><h2>Better hardware insight starts with better questions.</h2><p>Early testers help us find edge cases, hardware combinations and everyday experiences that make SPD more useful.</p></div><div class="card-grid"><article><span class="microtag">INFLUENCE</span><h2>Set the priorities.</h2><p>Help decide the hardware and workflows SPD should understand first.</p></article><article><span class="microtag">SEE IT FIRST</span><h2>Run it before everyone.</h2><p>Use live telemetry, History, Tests and Scenes on your own machine before the download opens.</p></article><article><span class="microtag">MAKE IT REAL</span><h2>Bring a real machine.</h2><p>Your hardware and your questions become part of how SPD is proven.</p></article></div></div></section>
 <section class="plain-section"><div class="wrap"><div class="section-intro"><span class="kicker">HOW IT WORKS</span><h2>Five steps, all in the open.</h2></div><ol class="steps"><li><b>01</b><h3>Apply</h3><p>Tell us about you and your machine below.</p></li><li><b>02</b><h3>Review</h3><p>We select testers for a wide spread of hardware and use cases.</p></li><li><b>03</b><h3>Invitation</h3><p>Selected testers receive tester instructions and terms by email.</p></li><li><b>04</b><h3>Testing</h3><p>Testing begins only after you accept those instructions.</p></li><li><b>05</b><h3>Feedback</h3><p>Your findings go straight to the Galorent team.</p></li></ol></div></section>
 <section class="form-section" id="apply"><div class="wrap form-layout"><div class="form-aside"><h2>Apply to Operation First 50</h2><p>Applying does not install anything or enroll you. Tester communications are kept separate from the Launch List and from customer research.</p><p class="small">Applications go to the Galorent team at admin@galorent.com. See the <a href="/privacy/">privacy notice</a> and <a href="/terms/">participation terms</a>.</p></div>
-<form class="gl-form" id="first-50" data-form="first-50" data-deliver="formspree" action="https://formspree.io/f/xoewnkrq" method="POST">
-<input type="hidden" name="_subject" value="Galorent SPD Operation First 50 application">
+<form class="gl-form" id="first-50" data-form="first-50" data-deliver="email" data-to="admin@galorent.com" data-subject="Operation First 50 application" novalidate>
 <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="f-region">Country or region</label><input id="f-region" name="region" type="text" autocomplete="country-name"></div>
@@ -46,10 +45,10 @@
 <fieldset class="choices"><legend>Your experience with PC hardware</legend><label><input type="radio" name="experience" value="New to it"> <span>New to it</span></label><label><input type="radio" name="experience" value="Comfortable"> <span>Comfortable</span></label><label><input type="radio" name="experience" value="Advanced"> <span>Advanced</span></label><label><input type="radio" name="experience" value="Professional"> <span>Professional</span></label></fieldset>
 <div class="field"><label for="f-why">What would you most like SPD to tell you about your machine?</label><textarea id="f-why" name="motivation" rows="4"></textarea></div>
 <label class="consent"><input type="checkbox" name="consent_contact" value="yes" required> <span>Contact me about Operation First 50. I understand testing starts only after I receive and accept separate tester instructions.</span></label>
-<p class="form-note">Applications are submitted through Formspree to the Galorent team. We will contact selected testers separately.</p>
+<p class="form-note">Pressing the button opens your own email app with this message ready to send to admin@galorent.com. Nothing leaves your device until you press send there.</p>
 <div class="form-actions"><button class="btn primary" type="submit">Send my application</button></div>
 <p class="form-state" data-form-state role="status" aria-live="polite"></p>
-
+<div class="form-fallback" data-form-fallback hidden><p>No email app opened? Copy this message and send it to <a href="mailto:admin@galorent.com">admin@galorent.com</a>.</p><label class="sr" for="first-50-copy">Your message</label><textarea id="first-50-copy" rows="8" readonly data-form-copy></textarea><button class="btn ghost" type="button" data-form-copy-button>Copy message</button></div>
 </form>
 </div></section></main>
 <footer><div class="foot">
@@ -58,6 +57,6 @@
   <p class="legal">© <span data-year>2026</span> Galorent, Inc. All rights reserved. Galorent, Galorent SPD, SPD, the G logo and the Instrument Aperture are trademarks of Galorent, Inc.</p>
 </div></footer>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/formspree.js" defer></script>
+<script src="/assets/forms.js" defer></script>
 <script src="/assets/recruitment-events.js" defer></script>
 </body></html>

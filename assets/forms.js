@@ -1,5 +1,5 @@
-/* Legacy mailto delivery for the questionnaire.
-   The remaining email form prepares a message in the visitor's own email app, addressed to the GALORENT mailbox in data-to.
+/* GALORENT forms. No outside form service (founder decision 2026-12-09).
+   Each form prepares an email in the visitor's own email app, addressed to the GALORENT mailbox in data-to.
    The website itself sends and stores nothing: the message leaves only when the visitor presses send.
    A copy box is shown as a fallback for visitors without an email app. */
 (() => {
