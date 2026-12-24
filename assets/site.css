@@ -114,3 +114,6 @@ footer{border-top:1px solid var(--line);background:#040506}.foot{width:min(calc(
 .brief-close{padding:4rem 0 5rem}.brief-close h2{font-size:1.8rem;margin:0 0 .6rem}.brief-close p{color:var(--muted)}
 @media(max-width:760px){.brief-facts{grid-template-columns:1fr 1fr}.brief-facts div:nth-child(3){border-left:0}.brief-facts div:nth-child(n+3){border-top:1px solid var(--line)}
 .brief-row{grid-template-columns:1fr;gap:.8rem}.brief-shots,.brief-track{grid-template-columns:1fr}}
+
+/* Boxes without numbers (founder 2026-12-24) */
+.triple-promise article{min-height:0}.triple-promise h3{margin:0 0 .7rem}
