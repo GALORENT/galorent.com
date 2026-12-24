@@ -117,3 +117,8 @@ footer{border-top:1px solid var(--line);background:#040506}.foot{width:min(calc(
 
 /* Boxes without numbers (founder 2026-12-24) */
 .triple-promise article{min-height:0}.triple-promise h3{margin:0 0 .7rem}
+
+/* No numbered boxes anywhere (founder 2026-12-24) */
+.brief-row{grid-template-columns:1fr}
+.number-story article{grid-template-columns:1fr}
+.steps h3{margin:0 0 .5rem}
